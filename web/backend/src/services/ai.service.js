@@ -29,7 +29,14 @@ export async function askGemini(prompt, context = '') {
     throw error;
   }
   if (!response.ok) {
-    const error = new Error(`Gemini request failed (${response.status})`);
+    let providerMessage = '';
+    try {
+      const payload = await response.json();
+      providerMessage = payload.error?.message || JSON.stringify(payload.error || payload);
+    } catch {
+      providerMessage = (await response.text().catch(() => '')).slice(0, 1000);
+    }
+    const error = new Error(`Gemini request failed (${response.status}) for model ${model}: ${providerMessage || 'No provider details returned'}`);
     error.status = response.status === 429 ? 429 : 502;
     error.code = response.status === 429 ? 'AI_RATE_LIMIT' : 'AI_UPSTREAM';
     throw error;
