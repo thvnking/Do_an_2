@@ -9,7 +9,7 @@ usersRouter.use(requireAuth);
 usersRouter.get('/me', async (req, res, next) => {
   try {
     const result = await pool.query(
-      `SELECT u.user_id,u.username,u.email,u.full_name,u.avatar_url,u.role,u.created_at,
+      `SELECT u.user_id,u.username,u.email,u.full_name,u.avatar_url,u.bio,u.location,u.role,u.created_at,
        COALESCE(array_agg(DISTINCT g.genre_id) FILTER (WHERE g.genre_id IS NOT NULL),'{}') AS favorite_genre_ids,
        COALESCE(array_agg(DISTINCT g.name) FILTER (WHERE g.name IS NOT NULL),'{}') AS favorite_genres
        FROM users u LEFT JOIN user_favorite_genres f USING(user_id) LEFT JOIN genres g USING(genre_id)
