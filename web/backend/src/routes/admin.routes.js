@@ -14,6 +14,15 @@ adminRouter.get('/summary',async(_req,res,next)=>{
   }catch(error){next(error);}
 });
 
+adminRouter.get('/genre-density',async(_req,res,next)=>{
+  try {
+    const result=await pool.query(`SELECT g.genre_id,g.name,count(f.user_id)::int AS users
+      FROM genres g LEFT JOIN user_favorite_genres f USING(genre_id)
+      GROUP BY g.genre_id,g.name ORDER BY users DESC,g.name ASC LIMIT 20`);
+    res.json({data:result.rows});
+  }catch(error){next(error);}
+});
+
 adminRouter.get('/users',async(req,res,next)=>{
   try { const limit=Math.min(Math.max(Number(req.query.limit)||50,1),200);const result=await pool.query('SELECT user_id,username,email,full_name,role,created_at FROM users ORDER BY created_at DESC LIMIT $1',[limit]);res.json({data:result.rows}); }
   catch(error){next(error);}
@@ -65,7 +74,9 @@ adminRouter.post('/sync-tmdb',async(req,res,next)=>{
     if(req.body.tmdbId){
       const tmdbId=Number(req.body.tmdbId);
       if(!Number.isSafeInteger(tmdbId)||tmdbId<1)return res.status(400).json({error:'Invalid TMDB id'});
-      return res.json({data:await importTmdbMovie(tmdbId)});
+      const existing=await pool.query('SELECT movie_id FROM movies WHERE tmdb_id=$1',[tmdbId]);
+      const data=await importTmdbMovie(tmdbId);
+      return res.json({data,alreadySynced:Boolean(existing.rowCount)});
     }
     const pages=Math.min(Math.max(Number(req.body.pages)||1,1),5);
     const data=await syncPopularMovies(pages);

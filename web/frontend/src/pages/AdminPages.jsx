@@ -31,13 +31,20 @@ const metrics = [
   ['published_posts', 'Bài đã xuất bản'], ['reviews', 'Đánh giá'], ['comments', 'Bình luận'],
 ];
 
-export function AdminDashboardPage({ analytics = false }) {
+export function AdminDashboardPage() {
   const { data, loading, error, reload } = useAdminLoad(async () => (await api('/admin/summary')).data);
-  return <main className="page cm-admin-page"><AdminHeading title={analytics ? 'Thống kê hệ thống' : 'Tổng quan quản trị'} description="Số liệu tổng hợp do hệ thống cung cấp."/>
-    {loading ? <LoadingSpinner label="Đang tải số liệu…"/> : error ? <ErrorState error={error} onRetry={reload}/> : data && <div className="cm-admin-stats" aria-label="Thống kê hệ thống">
-      {metrics.map(([key, label]) => <article className="cm-admin-stat" key={key}><span>{label}</span><strong>{Number(data[key] ?? 0).toLocaleString('vi-VN')}</strong></article>)}
-    </div>}
-    {!loading && !error && data && <p className="cm-admin-note">API hiện chỉ cung cấp số liệu tổng hợp, chưa có dữ liệu hoạt động gần đây hoặc chuỗi thời gian để hiển thị biểu đồ.</p>}
+  const { data: genreData, loading: genreLoading, error: genreError, reload: reloadGenres } = useAdminLoad(async () => (await api('/admin/genre-density')).data || []);
+  const maxMetric = Math.max(1, ...metrics.map(([key]) => Number(data?.[key] || 0)));
+  const maxGenre = Math.max(1, ...(genreData || []).map(item => Number(item.users || 0)));
+  return <main className="page cm-admin-page"><AdminHeading title="Tổng quan quản trị" description="Các chỉ số chính và sở thích thể loại của cộng đồng."/>
+    {loading ? <LoadingSpinner label="Đang tải số liệu…"/> : error ? <ErrorState error={error} onRetry={reload}/> : data && <>
+      <div className="cm-admin-stats" aria-label="Chỉ số hệ thống">
+        {metrics.map(([key, label]) => <article className="cm-admin-stat" key={key}><div><span>{label}</span><strong>{Number(data[key] ?? 0).toLocaleString('vi-VN')}</strong></div><div className="cm-admin-stat__bar" aria-hidden="true"><i style={{ width: `${Math.max(4, Number(data[key] || 0) / maxMetric * 100)}%` }}/></div></article>)}
+      </div>
+      <section className="cm-admin-chart" aria-labelledby="cm-admin-genre-title"><header><div><small className="eyebrow">SỞ THÍCH CỘNG ĐỒNG</small><h2 id="cm-admin-genre-title">Mật độ thể loại yêu thích</h2></div><Button variant="outline" size="sm" onClick={reloadGenres} loading={genreLoading}>Làm mới</Button></header>
+        {genreLoading ? <LoadingSpinner label="Đang tải thể loại…"/> : genreError ? <ErrorState error={genreError} onRetry={reloadGenres}/> : !genreData?.length ? <EmptyState>Chưa có sở thích thể loại.</EmptyState> : <div className="cm-admin-chart__bars">{genreData.map(item => <div className="cm-admin-chart__row" key={item.genre_id}><span>{item.name}</span><div><i style={{ width: `${Number(item.users) / maxGenre * 100}%` }}/></div><strong>{item.users}</strong></div>)}</div>}
+      </section>
+    </>}
   </main>;
 }
 
@@ -132,22 +139,21 @@ export function AdminMoviesPage() {
 
 export function AdminTmdbPage() {
   const [query, setQuery] = useState(''); const [results, setResults] = useState([]); const [searched, setSearched] = useState(false);
-  const [loading, setLoading] = useState(false); const [error, setError] = useState(null); const [selected, setSelected] = useState(null); const [busy, setBusy] = useState(false); const [notice, setNotice] = useState('');
+  const [loading, setLoading] = useState(false); const [error, setError] = useState(null); const [busyId, setBusyId] = useState(null); const [notice, setNotice] = useState('');
   const lock = useRef(false);
   async function search(event) { event.preventDefault(); if (!query.trim() || loading) return; setLoading(true); setError(null); setNotice('');
     try { const result = await api(`/tmdb/search?query=${encodeURIComponent(query.trim())}`); setResults(result.results || []); setSearched(true); }
     catch (reason) { setError(reason); } finally { setLoading(false); }
   }
-  async function importMovie() { if (!selected || lock.current) return; lock.current = true; setBusy(true); setError(null); setNotice('');
-    try { const result = await api('/admin/sync-tmdb', { method: 'POST', body: { tmdbId: selected.id } }); setNotice(`Backend đã đồng bộ “${result.data?.title || selected.title}” (TMDB ${result.data?.tmdbId || selected.id}).`); setSelected(null); }
-    catch (reason) { setError(reason); } finally { lock.current = false; setBusy(false); }
+  async function importMovie(movie) { if (!movie || lock.current) return; lock.current = true; setBusyId(movie.id); setError(null); setNotice('');
+    try { const result = await api('/admin/sync-tmdb', { method: 'POST', body: { tmdbId: movie.id } }); setNotice(result.alreadySynced ? `“${result.data?.title || movie.title}” đã được đồng bộ trước đó; dữ liệu đã được cập nhật.` : `Đã đồng bộ “${result.data?.title || movie.title}” vào CineMind.`); }
+    catch (reason) { setError(reason); } finally { lock.current = false; setBusyId(null); }
   }
-  return <main className="page cm-admin-page"><AdminHeading title="Đồng bộ TMDB" description="Tìm phim từ TMDB và xác nhận nhập từng phim vào CineMind."/>
+  return <main className="page cm-admin-page"><AdminHeading title="Đồng bộ TMDB" description="Tìm phim và đồng bộ trực tiếp vào CineMind."/>
     {notice && <p className="cm-admin-notice" role="status">{notice}</p>}{error && <ErrorState error={error}/>}
     <form className="cm-admin-toolbar" onSubmit={search}><Input label="Tìm phim trên TMDB" value={query} onChange={event => setQuery(event.target.value)} placeholder="Nhập tên phim…"/><Button type="submit" loading={loading} disabled={!query.trim()}>Tìm kiếm</Button></form>
-    {loading ? <LoadingSpinner label="Đang tìm trên TMDB…"/> : searched && !results.length ? <EmptyState title="Không có kết quả">Hãy thử từ khóa khác.</EmptyState> : results.length > 0 && <div className="cm-admin-movie-list">{results.map(movie => <article className="cm-admin-movie-row" key={movie.id}><MoviePoster src={movie.poster_path ? `https://image.tmdb.org/t/p/w342${movie.poster_path}` : null} title={movie.title} className="cm-admin-movie-poster"/><div className="cm-admin-movie-copy"><h2>{movie.title}</h2><p>{movie.release_date || 'Chưa rõ ngày phát hành'} · TMDB {movie.id}</p><p className="cm-admin-clamp">{movie.overview || 'TMDB không có phần tóm tắt.'}</p></div><Button variant="outline" size="sm" onClick={() => setSelected(movie)}>Xem và đồng bộ</Button></article>)}</div>}
-    <p className="cm-admin-note">Kết quả tìm kiếm là dữ liệu TMDB. Thao tác đồng bộ gọi endpoint Admin; chỉ báo thành công sau khi API xác nhận. Mỗi lần chỉ nhập một phim.</p>
-    <ConfirmDialog open={Boolean(selected)} onClose={() => !busy && setSelected(null)} onConfirm={importMovie} busy={busy} title="Xác nhận đồng bộ" confirmLabel="Đồng bộ phim" variant="primary">Đồng bộ “{selected?.title}” (TMDB {selected?.id}) vào danh mục CineMind? Backend có thể cập nhật phim CineMind đã liên kết với mã TMDB này.</ConfirmDialog>
+    {loading ? <LoadingSpinner label="Đang tìm trên TMDB…"/> : searched && !results.length ? <EmptyState title="Không có kết quả">Hãy thử từ khóa khác.</EmptyState> : results.length > 0 && <div className="cm-admin-movie-list">{results.map(movie => <article className="cm-admin-movie-row" key={movie.id}><MoviePoster src={movie.poster_path ? `https://image.tmdb.org/t/p/w342${movie.poster_path}` : null} title={movie.title} className="cm-admin-movie-poster"/><div className="cm-admin-movie-copy"><h2>{movie.title}</h2><p>{movie.release_date || 'Chưa rõ ngày phát hành'} · TMDB {movie.id}</p><p className="cm-admin-clamp">{movie.overview || 'TMDB không có phần tóm tắt.'}</p></div><Button variant="outline" size="sm" loading={busyId === movie.id} disabled={busyId !== null} onClick={() => importMovie(movie)}>Đồng bộ</Button></article>)}</div>}
+    <p className="cm-admin-note">Kết quả chỉ báo đã đồng bộ sau khi API hoàn tất lưu hoặc cập nhật phim.</p>
   </main>;
 }
 

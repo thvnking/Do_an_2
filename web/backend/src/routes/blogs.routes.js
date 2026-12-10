@@ -9,7 +9,7 @@ blogsRouter.get('/', async (req, res, next) => {
   try {
     const limit = Math.min(Math.max(Number(req.query.limit) || 20,1),100);
     const page = Math.min(Math.max(Number(req.query.page) || 1,1),10000);
-    const result = await pool.query(`SELECT b.post_id,b.title,b.slug,b.content,b.status,b.view_count,b.created_at,u.username AS author,m.title AS movie_title,
+    const result = await pool.query(`SELECT b.post_id,b.title,b.slug,b.content,b.status,b.view_count,b.created_at,u.username AS author,m.title AS movie_title,m.poster_url AS movie_poster_url,m.banner_url AS movie_banner_url,
       (SELECT count(*) FROM blog_comments c WHERE c.post_id=b.post_id) AS comment_count,
       (SELECT count(*) FROM blog_likes l WHERE l.post_id=b.post_id) AS like_count
       FROM blog_posts b JOIN users u ON u.user_id=b.author_id LEFT JOIN movies m USING(movie_id)

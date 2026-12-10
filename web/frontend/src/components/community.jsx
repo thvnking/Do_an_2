@@ -10,7 +10,15 @@ export function BlogAuthor({ name, avatar, href, subtitle, className = '' }) {
 
 export function BlogCard({ post, href, category = 'GÓC NHÌN', className = '' }) {
   const [coverFailed, setCoverFailed] = useState(false);
-  const cover = post?.cover_url || post?.coverUrl;
+  const photoSet = [
+    'photo-1489599849927-2ee91ece3ba0?auto=format&fit=crop&w=1000&q=85',
+    'photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1000&q=85',
+    'photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=1000&q=85',
+    'photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1000&q=85',
+    'photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1000&q=85',
+  ];
+  const fallbackCover = `https://images.unsplash.com/${photoSet[Math.abs(Number(post?.post_id || post?.id || 0)) % photoSet.length]}`;
+  const cover = post?.cover_url || post?.coverUrl || post?.movie_banner_url || post?.movie_poster_url || fallbackCover;
   useEffect(() => setCoverFailed(false), [cover]);
   if (!post) return null;
   const title = post.title || 'Bài viết điện ảnh';
@@ -19,7 +27,7 @@ export function BlogCard({ post, href, category = 'GÓC NHÌN', className = '' }
   const author = post.author || post.author_name || 'CineMind';
   return <article className={`post cm-blog-card ${className}`}>
     <Link to={destination} className="post-art cm-blog-card__art" aria-label={`Đọc bài viết: ${title}`} style={{ '--a': '#645b4f' }}>
-      {cover && !coverFailed ? <img src={cover} alt="" loading="lazy" onError={() => setCoverFailed(true)}/> : <><span>TẠP CHÍ CINEMIND</span><b aria-hidden="true">{title[0]}</b></>}
+      {cover && !coverFailed ? <img src={cover} alt={post.movie_title ? `Ảnh phim ${post.movie_title}` : `Ảnh minh họa bài viết ${title}`} loading="lazy" onError={() => setCoverFailed(true)}/> : <><span>TẠP CHÍ CINEMIND</span><b aria-hidden="true">{title[0]}</b></>}
     </Link>
     <div className="post-copy"><small>{post.movie_title || post.category || category}{published && ` · ${new Date(published).toLocaleDateString('vi-VN')}`}</small>
       <h3><Link to={destination}>{title}</Link></h3><p>{post.excerpt || (post.content || '').slice(0, 160)}</p>

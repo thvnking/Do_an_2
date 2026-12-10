@@ -9,7 +9,7 @@ export function MoviePoster({ src, alt, title, fallback, className = '', loading
   </div>;
   return <div className={`poster poster-image cm-movie-poster ${className}`}>
     <img src={src} alt={alt || title || 'Poster phim'} loading={loading} onError={() => setFailed(true)}/>
-    {title && <span className="poster-label">{title}</span>}
+    {title && <span className="poster-label" aria-hidden="true">{title}</span>}
   </div>;
 }
 

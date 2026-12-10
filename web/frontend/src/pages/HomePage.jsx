@@ -178,22 +178,17 @@ export default function HomePage() {
         {loading ? <LoadingSpinner label="Đang tải phim mới…"/> : newReleases.length ? <HorizontalCarousel label="phim mới"><MovieGrid className="cm-home-movie-track" movies={newReleases} savedIds={savedIds} onToggle={user ? toggleWatchlist : undefined}/></HorizontalCarousel> : !errors.newReleases && <EmptyState>Chưa có phim mới trong danh mục.</EmptyState>}
       </section>
 
+      <section className="section cm-page-section">
+        <SectionHeading eyebrow="TỪ CỘNG ĐỒNG CINEMIND" title="Bài viết mới" to="/blogs" linkLabel="Đọc tạp chí →"/>
+        {loading ? <LoadingSpinner label="Đang tải bài viết…"/> : posts.length ? <HorizontalCarousel label="bài viết mới"><div className="cm-home-blog-track">{posts.map(post => <BlogCard key={post.post_id} post={post}/>)}</div></HorizontalCarousel> : !errors.posts && <EmptyState>Chưa có bài viết đã xuất bản.</EmptyState>}
+      </section>
+
       {genres.length > 0 && <section className="section cm-page-section">
         <SectionHeading eyebrow="TÌM THEO SỞ THÍCH" title="Khám phá thể loại" to="/movies"/>
         <nav className="cm-home-genres" aria-label="Thể loại phim">
           {genres.map(genre => <Link key={genre.genre_id} to={`/movies?genre=${encodeURIComponent(genre.name)}`}>{genre.name}</Link>)}
         </nav>
       </section>}
-
-      <section className="cm-home-community">
-        <div><small className="eyebrow">CỘNG ĐỒNG CINE MIND</small><h2>Điện ảnh là để cùng nhau kể.</h2><p>Đọc những bài viết và cảm nhận được chia sẻ bởi cộng đồng.</p></div>
-        <Link className="primary" to="/blogs">Ghé thăm tạp chí →</Link>
-      </section>
-
-      <section className="section cm-page-section">
-        <SectionHeading eyebrow="TỪ CỘNG ĐỒNG CINEMIND" title="Bài viết mới" to="/blogs" linkLabel="Đọc tạp chí →"/>
-        {loading ? <LoadingSpinner label="Đang tải bài viết…"/> : posts.length ? <HorizontalCarousel label="bài viết mới"><div className="cm-home-blog-track">{posts.map(post => <BlogCard key={post.post_id} post={post}/>)}</div></HorizontalCarousel> : !errors.posts && <EmptyState>Chưa có bài viết đã xuất bản.</EmptyState>}
-      </section>
     </div>
   </main>;
 }

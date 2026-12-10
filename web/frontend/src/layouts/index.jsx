@@ -15,7 +15,6 @@ const adminLinks = [
   { to: '/admin/tmdb', label: 'Đồng bộ TMDB' },
   { to: '/admin/blogs', label: 'Kiểm duyệt bài' },
   { to: '/admin/reviews', label: 'Đánh giá' },
-  { to: '/admin/analytics', label: 'Thống kê' },
   { to: '/', label: 'Trang CineMind', end: true },
 ];
 
@@ -48,7 +47,7 @@ function UserMenu({ user, onLogout }) {
   </details>;
 }
 
-function MobileNavigation({ user, onLogout, onNavigate, variant }) {
+function MobileNavigation({ user, onLogout, onNavigate, variant, theme, onToggleTheme }) {
   const links = variant === 'admin' ? adminLinks : publicLinks;
   return <div className="cm-mobile-navigation" id="cm-mobile-navigation">
     <nav aria-label="Điều hướng chính">
@@ -59,6 +58,7 @@ function MobileNavigation({ user, onLogout, onNavigate, variant }) {
       </Link>}
     </nav>
     <div className="cm-mobile-navigation__account">
+      <button className="cm-theme-toggle" type="button" onClick={onToggleTheme}>{theme === 'dark' ? '☼ Giao diện sáng' : '☾ Giao diện tối'}</button>
       <UserMenu user={user} onLogout={() => { onLogout?.(); onNavigate(); }} />
     </div>
   </div>;
@@ -67,6 +67,7 @@ function MobileNavigation({ user, onLogout, onNavigate, variant }) {
 export function PublicHeader({ user, onLogout, variant = 'public' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [theme, setTheme] = useState(() => localStorage.getItem('cinemind-theme') || 'dark');
   const location = useLocation();
   const navigate = useNavigate();
   const navigationLinks = variant === 'admin' ? adminLinks : publicLinks;
@@ -78,6 +79,10 @@ export function PublicHeader({ user, onLogout, variant = 'public' }) {
     navigate(`/movies?q=${encodeURIComponent(query)}`);
   }
   useEffect(() => setMenuOpen(false), [location.pathname, location.search]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('cinemind-theme', theme);
+  }, [theme]);
   useEffect(() => {
     if (!menuOpen) return undefined;
     function onKeyDown(event) {
@@ -101,7 +106,7 @@ export function PublicHeader({ user, onLogout, variant = 'public' }) {
           <button type="submit" aria-label="Tìm phim"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></button>
         </form>}
       </nav>
-      <div className="cm-site-header__account"><UserMenu user={user} onLogout={onLogout} /></div>
+      <div className="cm-site-header__account"><button className="cm-theme-toggle" type="button" onClick={() => setTheme(value => value === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Bật giao diện sáng' : 'Bật giao diện tối'} title={theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}>{theme === 'dark' ? '☼' : '☾'}</button><UserMenu user={user} onLogout={onLogout} /></div>
       <button
         ref={toggleRef}
         className="cm-menu-toggle"
@@ -114,7 +119,7 @@ export function PublicHeader({ user, onLogout, variant = 'public' }) {
         <span aria-hidden="true" className={menuOpen ? 'is-open' : ''}><i/><i/><i/></span>
       </button>
     </div>
-    {menuOpen && <MobileNavigation user={user} onLogout={onLogout} onNavigate={() => setMenuOpen(false)} variant={variant} />}
+    {menuOpen && <MobileNavigation user={user} onLogout={onLogout} onNavigate={() => setMenuOpen(false)} variant={variant} theme={theme} onToggleTheme={() => setTheme(value => value === 'dark' ? 'light' : 'dark')} />}
   </header>;
 }
 

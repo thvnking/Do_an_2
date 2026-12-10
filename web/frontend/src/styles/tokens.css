@@ -16,8 +16,8 @@
   --color-danger: #d56c6c;
   --color-info: #7fa9c9;
 
-  --font-editorial: Georgia, 'Times New Roman', serif;
-  --font-interface: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  --font-editorial: 'Segoe UI', Arial, sans-serif;
+  --font-interface: 'Segoe UI', Arial, sans-serif;
 
   --text-xs: 12px;
   --text-sm: 14px;
@@ -66,4 +66,23 @@
   --muted: var(--color-text-secondary);
   --accent: var(--color-accent);
   --serif: var(--font-editorial);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-primary: #f4f2ed;
+  --color-bg-secondary: #ebe8e1;
+  --color-bg-card: #fffefa;
+  --color-bg-elevated: #e6e1d7;
+  --color-text-primary: #211f1b;
+  --color-text-secondary: #5f5a52;
+  --color-text-muted: #777168;
+  --color-accent: #9a7029;
+  --color-accent-hover: #b2853b;
+  --color-border: #d2cdc2;
+  --bg: var(--color-bg-primary);
+  --panel: var(--color-bg-card);
+  --line: var(--color-border);
+  --muted: var(--color-text-secondary);
+  --accent: var(--color-accent);
 }

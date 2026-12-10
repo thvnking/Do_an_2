@@ -1,0 +1,170 @@
+{
+  "input": "C:\\Users\\slend\\Downloads\\1014863815-M\u1eabu-\u0111\u1ed3-an-1-2025.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 61
+  },
+  "direct_run_formatting_runs": 93,
+  "direct_paragraph_formatting_paragraphs": 45,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 2,
+      "text": "KHOA C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "B\u00c1O C\u00c1O \u0110\u1ed2 \u00c1N CHUY\u00caN NG\u00c0NH 2",
+      "style": "Normal"
+    },
+    {
+      "para_index": 11,
+      "text": "T\u0102NG THI\u1ec6N THANH - 235985",
+      "style": "Normal"
+    },
+    {
+      "para_index": 14,
+      "text": "Ng\u00e0nh C\u00f4ng Ngh\u1ec7 Th\u00f4ng Tin",
+      "style": "Normal"
+    },
+    {
+      "para_index": 15,
+      "text": "M\u00e3 s\u1ed1 ng\u00e0nh 748201",
+      "style": "Normal"
+    },
+    {
+      "para_index": 17,
+      "text": "C\u1ea7n Th\u01a1, 14 th\u00e1ng 12 n\u0103m 2026",
+      "style": "Normal"
+    },
+    {
+      "para_index": 19,
+      "text": "KHOA C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 24,
+      "text": "B\u00c1O C\u00c1O \u0110\u1ed2 \u00c1N CHUY\u00caN NG\u00c0NH 2",
+      "style": "Normal"
+    },
+    {
+      "para_index": 28,
+      "text": "Ng\u00e0nh C\u00f4ng Ngh\u1ec7 Th\u00f4ng Tin",
+      "style": "Normal"
+    },
+    {
+      "para_index": 29,
+      "text": "M\u00e3 s\u1ed1 ng\u00e0nh 748201",
+      "style": "Normal"
+    },
+    {
+      "para_index": 31,
+      "text": "Gi\u1ea3ng vi\u00ean h\u01b0\u1edbng d\u1eabn\t\tSinh vi\u00ean th\u1ef1c hi\u1ec7n\t",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "Gi\u1ea3ng vi\u00ean. B\u00f9i Th\u1ecb Di\u1ec5m Trinh\t\tT\u0103ng Thi\u1ec7n Thanh - 261205",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "                                                                                         Em xin ch\u00e2n th\u00e0nh c\u1ea3m \u01a1n!",
+      "style": "Normal"
+    },
+    {
+      "para_index": 45,
+      "text": "C\u1ea7n Th\u01a1, ng\u00e0y    th\u00e1ng     n\u0103m 2025",
+      "style": "Normal"
+    },
+    {
+      "para_index": 47,
+      "text": " \t\tSinh vi\u00ean th\u1ef1c hi\u1ec7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 51,
+      "text": "     \t\t      T\u0103ng Thi\u1ec7n Thanh",
+      "style": "Normal"
+    },
+    {
+      "para_index": 59,
+      "text": "  \t\tSinh vi\u00ean th\u1ef1c hi\u1ec7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 63,
+      "text": "\t\t T\u0103ng Thi\u1ec7n Thanh",
+      "style": "Normal"
+    },
+    {
+      "para_index": 90,
+      "text": "Gi\u1ea3ng vi\u00ean h\u01b0\u1edbng d\u1eabn",
+      "style": "Normal"
+    },
+    {
+      "para_index": 93,
+      "text": "       \t      B\u00f9i Th\u1ecb Di\u1ec5m Trinh",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_run_formatting": [
+      {
+        "para_index": 2,
+        "run_text": "KHOA C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+        "style": "Normal"
+      },
+      {
+        "para_index": 7,
+        "run_text": "B\u00c1O C\u00c1O \u0110\u1ed2 \u00c1N CHUY\u00caN NG\u00c0NH 2",
+        "style": "Normal"
+      },
+      {
+        "para_index": 9,
+        "run_text": "X\u00e2y d\u1ef1ng h\u1ec7 th\u1ed1ng qu\u1ea3n l\u00fd, \u0111\u00e1nh gi\u00e1 phim v\u00e0 n\u1ec1n t\u1ea3ng blog \u0111i\u1ec7n \u1ea3nh t\u00edch h\u1ee3p tr\u00ed ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 11,
+        "run_text": "T\u0102NG THI\u1ec6N THANH - 235985",
+        "style": "Normal"
+      },
+      {
+        "para_index": 14,
+        "run_text": "Ng\u00e0nh C\u00f4ng Ngh\u1ec7 Th\u00f4ng Tin",
+        "style": "Normal"
+      }
+    ],
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 38,
+        "text": "V\u1edbi l\u00f2ng bi\u1ebft \u01a1n s\u00e2u s\u1eafc v\u00e0 t\u00ecnh c\u1ea3m ch\u00e2n th\u00e0nh cho ph\u00e9p ch\u00fang em g\u1eedi l\u1eddi c\u1ea3m \u01a1n ch\u00e2n th\u00e0nh nh\u1ea5t t\u1edbi: ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 39,
+        "text": "Tr\u01b0\u1eddng \u0110\u1ea1i h\u1ecdc Nam C\u1ea7n Th\u01a1, khoa C\u00f4ng Ngh\u1ec7 Th\u00f4ng Tin, c\u00f9ng c\u00e1c gi\u1ea3ng vi\u00ean \u0111\u00e3 t\u1eadn t\u00ecnh ch\u1ec9 d\u1ea1y v\u00e0 t\u1ea1o \u0111i\u1ec1u ki\u1ec7n gi\u00fap \u0111\u1ee1 c",
+        "style": "Normal"
+      },
+      {
+        "para_index": 40,
+        "text": "\u0110\u1eb7c bi\u1ec7t ch\u00fang em xin b\u00e0y t\u1ecf l\u00f2ng bi\u1ebft \u01a1n s\u00e2u s\u1eafc \u0111\u1ebfn Th\u1ea7y \u0110o\u00e0n H\u00f2a Minh \u2013 ng\u01b0\u1eddi h\u01b0\u1edbng d\u1eabn v\u00e0 c\u0169ng l\u00e0 ng\u01b0\u1eddi \u0111\u00e3 lu\u00f4n t\u1eadn ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 41,
+        "text": "M\u1eb7c d\u00f9, \u0111\u00e3 c\u1ed1 g\u1eafng r\u1ea5t nhi\u1ec1u nh\u01b0ng b\u00e0i lu\u1eadn kh\u00f4ng tr\u00e1nh kh\u1ecfi nh\u1eefng thi\u1ebfu s\u00f3t; ch\u00fang em r\u1ea5t mong nh\u1eadn \u0111\u01b0\u1ee3c s\u1ef1 th\u00f4ng c\u1ea3m, ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 56,
+        "text": "Ch\u00fang t\u00f4i xin cam k\u1ebft \u0111\u1ed3 \u00e1n chuy\u00ean ng\u00e0nh 2 n\u00e0y \u0111\u01b0\u1ee3c ho\u00e0n th\u00e0nh d\u1ef1a tr\u00ean k\u1ebft qu\u1ea3 nghi\u00ean c\u1ee9u c\u1ee7a ch\u00fang t\u00f4i v\u00e0 k\u1ebft qu\u1ea3 n\u00e0y ",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

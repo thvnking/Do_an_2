@@ -5,6 +5,16 @@ import { Button, ErrorState, LoadingSpinner, MovieBackdrop, MovieMetadata, Movie
 import { useAuth } from '../contexts/AuthContext.jsx';
 import './pages.css';
 
+function trailerEmbed(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+    const id = host === 'youtu.be' ? url.pathname.split('/').filter(Boolean)[0] : url.searchParams.get('v') || url.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1];
+    return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1` : null;
+  } catch { return null; }
+}
+
 export default function MovieDetailPage() {
   const { id } = useParams();
   const { user } = useAuth();
@@ -98,6 +108,7 @@ export default function MovieDetailPage() {
   if (loading) return <main className="page cm-movie-detail"><LoadingSpinner label="Đang tải thông tin phim…"/></main>;
   if (error && !movie) return <main className="page cm-movie-detail"><ErrorState error={error} title="Không tải được phim"/><Link to="/movies">← Trở lại danh mục</Link></main>;
   if (!movie) return <main className="page cm-movie-detail"><ErrorState error="Không tìm thấy phim."/><Link to="/movies">← Trở lại danh mục</Link></main>;
+  const trailerUrl = trailerEmbed(movie.trailer_url);
 
   return <main className="cm-movie-detail">
     <MovieBackdrop src={movie.banner_url} alt={`Ảnh nền ${movie.title}`} title={movie.vietnamese_title || movie.title} className="cm-movie-detail__backdrop">
@@ -123,6 +134,7 @@ export default function MovieDetailPage() {
           {movie.trailer_url && <p><a className="plain" href={movie.trailer_url} target="_blank" rel="noreferrer">▶ Xem trailer</a></p>}
         </div>
       </section>
+      {trailerUrl && <section className="content-section cm-movie-trailer"><div className="section-head"><h2>Trailer</h2></div><div className="cm-movie-trailer__frame"><iframe src={trailerUrl} title={`Trailer ${movie.vietnamese_title || movie.title}`} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div></section>}
       {movie.credits?.length > 0 && <section className="content-section cm-movie-detail__credits"><h2>Diễn viên và đoàn phim</h2><p>{movie.credits.slice(0, 12).map(person => `${person.name} (${person.role === 'DIRECTOR' ? 'Đạo diễn' : person.character || 'Diễn viên'})`).join(' · ')}</p></section>}
 
       <section className="content-section cm-movie-reviews" aria-labelledby="cm-movie-reviews-title">
@@ -132,5 +144,6 @@ export default function MovieDetailPage() {
         <ReviewList items={reviews.map(review => ({ id: review.review_id, author: review.username, avatar: review.avatar_url, rating: Number(review.rating), content: review.comment_text, createdAt: review.created_at }))} emptyState="Phim này chưa có đánh giá. Hãy chia sẻ cảm nhận đầu tiên."/>
       </section>
     </div>
+    <Link className="cm-movie-ai-fab" to={`/ai?movieId=${movie.movie_id}`} aria-label={`Hỏi CineMind AI về ${movie.vietnamese_title || movie.title}`}><span aria-hidden="true">✦</span><span>Hỏi AI về phim</span></Link>
   </main>;
 }
