@@ -70,16 +70,24 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-bg-primary: #f4f2ed;
-  --color-bg-secondary: #ebe8e1;
+  --color-bg-primary: #edeae2;
+  --color-bg-secondary: #f6f4ef;
   --color-bg-card: #fffefa;
-  --color-bg-elevated: #e6e1d7;
+  --color-bg-elevated: #e9e4da;
   --color-text-primary: #211f1b;
-  --color-text-secondary: #5f5a52;
+  --color-text-secondary: #5b574f;
   --color-text-muted: #777168;
-  --color-accent: #9a7029;
-  --color-accent-hover: #b2853b;
-  --color-border: #d2cdc2;
+  --color-accent: #93691f;
+  --color-accent-hover: #a97b2b;
+  --color-border: #cfc9bc;
+  --glass-surface: rgba(255, 254, 250, .58);
+  --glass-surface-strong: rgba(255, 254, 250, .78);
+  --glass-surface-soft: rgba(255, 254, 250, .38);
+  --glass-border: rgba(255, 255, 255, .82);
+  --glass-edge: rgba(75, 61, 39, .13);
+  --glass-shadow: 0 10px 28px rgba(57, 47, 32, .09), 0 2px 6px rgba(57, 47, 32, .05), inset 0 1px rgba(255,255,255,.8), inset 0 -1px rgba(86,70,46,.05);
+  --glass-shadow-raised: 0 22px 54px rgba(57, 47, 32, .14), 0 5px 14px rgba(57,47,32,.07), inset 0 1px rgba(255,255,255,.88), inset 0 -1px rgba(86,70,46,.06);
+  --glass-blur: 18px;
   --bg: var(--color-bg-primary);
   --panel: var(--color-bg-card);
   --line: var(--color-border);

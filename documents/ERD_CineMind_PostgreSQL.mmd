@@ -1,0 +1,164 @@
+erDiagram
+    users {
+        BIGINT user_id PK
+        VARCHAR(50) username UK
+        VARCHAR(255) email UK
+        TEXT password_hash
+        VARCHAR(150) full_name
+        TEXT avatar_url
+        user_role role
+        TIMESTAMPTZ created_at
+        TEXT bio
+        VARCHAR(150) location
+    }
+
+    movies {
+        BIGINT movie_id PK
+        INTEGER tmdb_id UK
+        VARCHAR(255) title
+        VARCHAR(255) vietnamese_title
+        TEXT synopsis
+        SMALLINT release_year
+        SMALLINT runtime_minutes
+        TEXT poster_url
+        TEXT banner_url
+        TEXT trailer_url
+        TIMESTAMPTZ created_at
+        VARCHAR(255) original_title
+        VARCHAR(12) original_language
+        TEXT tagline
+        NUMERIC(4,2) tmdb_vote_average
+        INTEGER tmdb_vote_count
+        NUMERIC(12,4) popularity
+        BOOLEAN adult
+        TIMESTAMPTZ updated_at
+    }
+
+    genres {
+        BIGINT genre_id PK
+        VARCHAR(80) name UK
+        INTEGER tmdb_id UK
+    }
+
+    movie_genres {
+        BIGINT movie_id PK, FK
+        BIGINT genre_id PK, FK
+    }
+
+    user_favorite_genres {
+        BIGINT user_id PK, FK
+        BIGINT genre_id PK, FK
+    }
+
+    countries {
+        BIGINT country_id PK
+        VARCHAR(100) name UK
+        CHAR(2) iso_code UK
+    }
+
+    movie_countries {
+        BIGINT movie_id PK, FK
+        BIGINT country_id PK, FK
+    }
+
+    persons {
+        BIGINT person_id PK
+        VARCHAR(180) name
+        INTEGER tmdb_id UK
+        TEXT profile_url
+    }
+
+    movie_credits {
+        BIGINT movie_id PK, FK
+        BIGINT person_id PK, FK
+        VARCHAR(30) credit_role PK
+        VARCHAR(180) character_name
+        SMALLINT credit_order
+    }
+
+    blog_posts {
+        BIGINT post_id PK
+        BIGINT author_id FK
+        BIGINT movie_id FK "nullable"
+        VARCHAR(240) title
+        VARCHAR(260) slug UK
+        TEXT content
+        post_status status
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        INTEGER view_count
+        TIMESTAMPTZ moderated_at
+        BIGINT moderated_by FK "nullable"
+    }
+
+    blog_comments {
+        BIGINT comment_id PK
+        BIGINT post_id FK
+        BIGINT user_id FK
+        BIGINT parent_comment_id FK "nullable"
+        TEXT content
+        TIMESTAMPTZ created_at
+    }
+
+    blog_likes {
+        BIGINT post_id PK, FK
+        BIGINT user_id PK, FK
+        TIMESTAMPTZ created_at
+    }
+
+    reviews {
+        BIGINT review_id PK
+        BIGINT movie_id FK
+        BIGINT user_id FK
+        SMALLINT rating
+        TEXT comment_text
+        TIMESTAMPTZ created_at
+    }
+
+    watchlists {
+        BIGINT watchlist_id PK
+        BIGINT user_id FK
+        BIGINT movie_id FK
+        VARCHAR(20) status
+        TIMESTAMPTZ added_at
+    }
+
+    movie_view_history {
+        BIGINT view_id PK
+        BIGINT user_id FK
+        BIGINT movie_id FK
+        TIMESTAMPTZ viewed_at
+    }
+
+    ai_chat_history {
+        BIGINT chat_id PK
+        BIGINT user_id FK "nullable"
+        chat_type chat_type
+        TEXT user_query
+        TEXT ai_response
+        TIMESTAMPTZ created_at
+    }
+
+    users ||--o{ blog_posts : authors
+    users o|--o{ blog_posts : moderates
+    movies o|--o{ blog_posts : related_to
+    blog_posts ||--o{ blog_comments : has
+    users ||--o{ blog_comments : writes
+    blog_comments o|--o{ blog_comments : parent_of
+    users ||--o{ blog_likes : likes
+    blog_posts ||--o{ blog_likes : receives
+    users ||--o{ reviews : writes
+    movies ||--o{ reviews : receives
+    users ||--o{ watchlists : owns
+    movies ||--o{ watchlists : saved_in
+    users ||--o{ movie_view_history : has
+    movies ||--o{ movie_view_history : viewed
+    users o|--o{ ai_chat_history : has
+    movies ||--o{ movie_genres : categorized_by
+    genres ||--o{ movie_genres : includes
+    users ||--o{ user_favorite_genres : selects
+    genres ||--o{ user_favorite_genres : selected_by
+    movies ||--o{ movie_countries : produced_in
+    countries ||--o{ movie_countries : includes
+    movies ||--o{ movie_credits : has_credit
+    persons ||--o{ movie_credits : participates
