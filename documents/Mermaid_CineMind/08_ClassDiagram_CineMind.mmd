@@ -1,0 +1,148 @@
+classDiagram
+    class users {
+      +BIGINT user_id PK
+      +VARCHAR username UK
+      +VARCHAR email UK
+      +TEXT password_hash
+      +VARCHAR full_name
+      +TEXT avatar_url
+      +user_role role
+      +TIMESTAMPTZ created_at
+      +TEXT bio
+      +VARCHAR location
+    }
+    class movies {
+      +BIGINT movie_id PK
+      +INTEGER tmdb_id UK
+      +VARCHAR title
+      +VARCHAR vietnamese_title
+      +TEXT synopsis
+      +SMALLINT release_year
+      +SMALLINT runtime_minutes
+      +TEXT poster_url
+      +TEXT banner_url
+      +TEXT trailer_url
+      +TIMESTAMPTZ created_at
+      +VARCHAR original_title
+      +VARCHAR original_language
+      +TEXT tagline
+      +NUMERIC tmdb_vote_average
+      +INTEGER tmdb_vote_count
+      +NUMERIC popularity
+      +BOOLEAN adult
+      +TIMESTAMPTZ updated_at
+    }
+    class genres {
+      +BIGINT genre_id PK
+      +VARCHAR name UK
+      +INTEGER tmdb_id UK
+    }
+    class movie_genres {
+      +BIGINT movie_id PK, FK
+      +BIGINT genre_id PK, FK
+    }
+    class user_favorite_genres {
+      +BIGINT user_id PK, FK
+      +BIGINT genre_id PK, FK
+    }
+    class countries {
+      +BIGINT country_id PK
+      +VARCHAR name UK
+      +CHAR iso_code UK
+    }
+    class movie_countries {
+      +BIGINT movie_id PK, FK
+      +BIGINT country_id PK, FK
+    }
+    class persons {
+      +BIGINT person_id PK
+      +VARCHAR name
+      +INTEGER tmdb_id UK
+      +TEXT profile_url
+    }
+    class movie_credits {
+      +BIGINT movie_id PK, FK
+      +BIGINT person_id PK, FK
+      +VARCHAR credit_role PK
+      +VARCHAR character_name
+      +SMALLINT credit_order
+    }
+    class blog_posts {
+      +BIGINT post_id PK
+      +BIGINT author_id FK
+      +BIGINT movie_id FK nullable
+      +VARCHAR title
+      +VARCHAR slug UK
+      +TEXT content
+      +post_status status
+      +TIMESTAMPTZ created_at
+      +TIMESTAMPTZ updated_at
+      +INTEGER view_count
+      +TIMESTAMPTZ moderated_at
+      +BIGINT moderated_by FK nullable
+    }
+    class blog_comments {
+      +BIGINT comment_id PK
+      +BIGINT post_id FK
+      +BIGINT user_id FK
+      +BIGINT parent_comment_id FK nullable
+      +TEXT content
+      +TIMESTAMPTZ created_at
+    }
+    class blog_likes {
+      +BIGINT post_id PK, FK
+      +BIGINT user_id PK, FK
+      +TIMESTAMPTZ created_at
+    }
+    class reviews {
+      +BIGINT review_id PK
+      +BIGINT movie_id FK
+      +BIGINT user_id FK
+      +SMALLINT rating
+      +TEXT comment_text
+      +TIMESTAMPTZ created_at
+    }
+    class watchlists {
+      +BIGINT watchlist_id PK
+      +BIGINT user_id FK
+      +BIGINT movie_id FK
+      +VARCHAR status
+      +TIMESTAMPTZ added_at
+    }
+    class movie_view_history {
+      +BIGINT view_id PK
+      +BIGINT user_id FK
+      +BIGINT movie_id FK
+      +TIMESTAMPTZ viewed_at
+    }
+    class ai_chat_history {
+      +BIGINT chat_id PK
+      +BIGINT user_id FK nullable
+      +chat_type chat_type
+      +TEXT user_query
+      +TEXT ai_response
+      +TIMESTAMPTZ created_at
+    }
+    users "1" --> "0..*" blog_posts : authors
+    users "0..1" --> "0..*" blog_posts : moderates
+    movies "0..1" --> "0..*" blog_posts : linkedMovie
+    blog_posts "1" --> "0..*" blog_comments : contains
+    users "1" --> "0..*" blog_comments : writes
+    blog_comments "0..1" --> "0..*" blog_comments : parentReply
+    users "1" --> "0..*" blog_likes : likes
+    blog_posts "1" --> "0..*" blog_likes : likedBy
+    users "1" --> "0..*" reviews : writes
+    movies "1" --> "0..*" reviews : receives
+    users "1" --> "0..*" watchlists : owns
+    movies "1" --> "0..*" watchlists : savedMovie
+    users "1" --> "0..*" movie_view_history : views
+    movies "1" --> "0..*" movie_view_history : viewedMovie
+    users "0..1" --> "0..*" ai_chat_history : chatHistory
+    movies "1" --> "0..*" movie_genres : categorized
+    genres "1" --> "0..*" movie_genres : categorizes
+    users "1" --> "0..*" user_favorite_genres : preferences
+    genres "1" --> "0..*" user_favorite_genres : favoriteBy
+    movies "1" --> "0..*" movie_countries : producedIn
+    countries "1" --> "0..*" movie_countries : includesMovie
+    movies "1" --> "0..*" movie_credits : hasCredits
+    persons "1" --> "0..*" movie_credits : creditedPerson

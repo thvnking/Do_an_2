@@ -1,0 +1,32 @@
+flowchart LR
+    guest[Khách]
+    member[Thành viên]
+    admin[Quản trị viên]
+    tmdb[TMDB API]
+    gemini[Gemini API]
+    subgraph sub["Blog và tương tác"]
+      UC25(["UC25: Xem danh sách blog công khai"])
+      UC26(["UC26: Xem chi tiết bài blog"])
+      UC27(["UC27: Tạo bài blog"])
+      UC28(["UC28: Chỉnh sửa bài blog"])
+      UC29(["UC29: Xóa bài blog"])
+      UC30(["UC30: Bình luận bài blog"])
+      UC31(["UC31: Trả lời bình luận"])
+      UC32(["UC32: Xóa bình luận"])
+      UC33(["UC33: Thích bài blog"])
+      UC34(["UC34: Bỏ thích bài blog"])
+      UC35(["UC35: Kiểm duyệt bài blog"])
+    end
+    guest --> UC25
+    member --> UC25
+    guest --> UC26
+    member --> UC26
+    member --> UC27
+    admin --> UC28
+    admin --> UC29
+    member --> UC30
+    member --> UC31
+    admin --> UC32
+    member --> UC33
+    member --> UC34
+    admin --> UC35

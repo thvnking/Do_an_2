@@ -1,0 +1,38 @@
+flowchart LR
+    guest[Khách]
+    member[Thành viên]
+    admin[Quản trị viên]
+    tmdb[TMDB API]
+    gemini[Gemini API]
+    subgraph sub["Phim, review và quản trị catalog"]
+      UC09(["UC09: Duyệt danh mục phim"])
+      UC10(["UC10: Tìm kiếm phim"])
+      UC11(["UC11: Lọc và sắp xếp phim"])
+      UC12(["UC12: Xem chi tiết phim"])
+      UC13(["UC13: Xem review của phim"])
+      UC14(["UC14: Ghi nhận lịch sử xem phim"])
+      UC15(["UC15: Tạo hoặc cập nhật review"])
+      UC16(["UC16: Xóa review của mình"])
+      UC17(["UC17: Xem đánh giá trong quản trị"])
+      UC18(["UC18: Tìm phim trên TMDB"])
+      UC19(["UC19: Nhập hoặc đồng bộ phim TMDB"])
+      UC20(["UC20: CRUD phim trong catalog"])
+    end
+    guest --> UC09
+    member --> UC09
+    guest --> UC10
+    member --> UC10
+    guest --> UC11
+    member --> UC11
+    guest --> UC12
+    member --> UC12
+    guest --> UC13
+    member --> UC13
+    member --> UC14
+    member --> UC15
+    member --> UC16
+    admin --> UC17
+    admin --> UC18
+    admin --> UC19
+    UC19 -. đồng bộ .-> tmdb
+    admin --> UC20

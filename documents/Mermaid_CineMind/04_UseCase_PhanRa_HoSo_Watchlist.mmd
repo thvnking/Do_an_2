@@ -1,0 +1,16 @@
+flowchart LR
+    guest[Khách]
+    member[Thành viên]
+    admin[Quản trị viên]
+    tmdb[TMDB API]
+    gemini[Gemini API]
+    subgraph sub["Hồ sơ và Watchlist"]
+      UC21(["UC21: Xem Watchlist"])
+      UC22(["UC22: Thêm pphaim vào Watchlist"])
+      UC23(["UC23: Đổi trạng thái Watchlist"])
+      UC24(["UC24: Xóa mục Watchlist"])
+    end
+    member --> UC21
+    member --> UC22
+    member --> UC23
+    member --> UC24
